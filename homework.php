@@ -1,18 +1,25 @@
 <?php
-$a = 3;
-$b = 5;
-// 1 задание
-// Создаём 3 переменную С и делаем обмен
-$c = $a;
-$a = $b;
-$b = $c;
-
-// 2 Задание
-$a = 3;
-$b = 5;
-$a = $a + $b;
-$b = $a - $b;
-$a = $a - $b;
-echo "$a and $b";
-
+var_dump(!1);
+echo "<br>";
+var_dump(!0);
+echo "<br>";
+var_dump(!true);
+echo "<br>";
+var_dump(2 && 3);
+echo "<br>";
+var_dump(5 && 0);
+echo "<br>";
+var_dump(3 || 0);
+echo "<br>";
+var_dump(5 / 1);
+echo "<br>";
+var_dump(1 / 5);
+//echo "<br>";
+// Использование данной команды создаёт ошибку var_dump(5 + '5string');
+echo "<br>";
+var_dump('5' == 5);
+echo "<br>";
+var_dump('05' == 5);
+echo "<br>";
+var_dump('05' == '5');
 
