@@ -1,36 +1,55 @@
 <?php
-/* Задание
-if ('string') {echo 'Условие выполнилось';}
-if (0) {echo 'Условие выполнилось';}
-if (null) {echo 'Условие выполнилось';}
-if (5) {echo 'Условие выполнилось';}*/
-
-if ('string') {
-    echo 'Условие выполнилось';
+$a = 1.1;
+$b = 1.2;
+$c = 1.3;
+function sum($a, $b, $c) {
+    $min = $a;
+    if ($b < $min) {
+        $min = $b;
+    }
+    if ($c < $min) {
+        $min = $c;
+    }
+    return $min;
 }
-// Выполнилось потому что условие true
+echo sum($a, $b, $c);
+echo "<br>";
+// задание 2
+
+$num1 = 5;
+$num2 = 2;
+function ymnoshenie(&$num1, &$num2) {
+    $num1 *= 2;
+    $num2 *= 2;
+}
+
+echo ("$num1 and $num2");
+
+// задание 3
+echo "<br>";
+$number = 5;
+$flag = true;
+function factorial($n) {
+    if ($n < 0) return 0;
+    if ($n == 0 || $n == 1) return 1;
+
+    return $n * factorial($n - 1);
+}
+
+$number = 5;
+echo factorial($number);
+// задание 4
 echo "<br>";
 
-if (0) {
-    echo 'Условие выполнилось';
+$nume = 10;
+function printNumbers($n) {
+    // Базовый случай: если число отрицательное, прекращаем рекурсию
+    if ($n < 0) {
+        return;
+    }
+
+    // Рекурсивный вызов для чисел от 0 до n-1
+    printNumbers($n - 1);
+    echo $n . "<br>";
 }
-// Не выполнилось потому что условие false
-echo "<br>";
-
-if (null) {
-    echo 'Условие выполнилось';
-}
-// Не выполнилось потому что условие false
-echo "<br>";
-
-if (5) {
-    echo 'Условие выполнилось';
-}
-// Выполнилось потому что условие true
-echo "<br>";
-
-// Определение с помощью тернарного оператора является ли число чётным или нечётным и вывод результата.
-
-$x = 5;
-$mod = $x % 2 ? "true" : "false";
-echo $mod;
+printNumbers($nume);
