@@ -1,6 +1,11 @@
 <?php
-    require __DIR__ . '/header.php';
-    require __DIR__ . '/sidebar.php';
-    require __DIR__ . '/content.php';
-    require __DIR__ . '/footer.php';
-?>
+$ar = [
+    'level1' => [
+        'level2' => [
+            'level3' => []
+        ]
+    ]
+];
+
+$ar['level1']['level2']['level3'] = 'test info';
+var_dump($ar);
