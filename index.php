@@ -1,28 +1,24 @@
+<?php
+require __DIR__ . '/auth.php';
+$login = getUserLogin();
+?>
 
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Калькулятор</title>
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Главная страница</title>
 </head>
 <body>
-<h2>Калькулятор</h2>
-<form action="result.php" method="GET">
-    <label>
-        <input type="text" name="x1" required>
-    </label>
-    <label>
-        <select name="operation" required>
-            <option value="+">+</option>
-            <option value="-">-</option>
-            <option value="*">×</option>
-            <option value="/">÷</option>
-        </select>
-    </label>
-    <label>
-        <input type="text" name="x2" required>
-    </label>
-    <input type="submit" value="Посчитать">
-</form>
+<?php if ($login === null): ?>
+    <a href="login.php">Авторизуйтесь</a>
+<?php else: ?>
+    Добро пожаловать, <?= $login ?>
+    <br>
+    <a href="logout.php">Выйти</a>
+<?php endif; ?>
 </body>
 </html>
