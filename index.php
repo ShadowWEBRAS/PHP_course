@@ -1,24 +1,31 @@
 <?php
-require __DIR__ . '/auth.php';
-$login = getUserLogin();
-?>
+// Выводим собственный исходный код
+$data = file_get_contents(__DIR__ . '/index.php');
+echo $data;
 
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Главная страница</title>
-</head>
-<body>
-<?php if ($login === null): ?>
-    <a href="login.php">Авторизуйтесь</a>
-<?php else: ?>
-    Добро пожаловать, <?= $login ?>
-    <br>
-    <a href="logout.php">Выйти</a>
-<?php endif; ?>
-</body>
-</html>
+echo "<br>";
+
+echo "Все файлы в директории";
+$currentDir = __DIR__;
+$allItems = scandir($currentDir);
+foreach ($allItems as $item) {
+    if ($item !== '.' && $item !== '..') {
+        echo $item . "<br>";
+    }
+}
+
+echo "<br>";
+
+/*Задача
+$line = trim(fgets(STDIN));
+$nums = explode(' ', $line);
+
+foreach ($nums as $i => $num1) {
+    foreach ($nums as $j => $num2) {
+        if ($i === $j) {
+            continue;
+        }
+
+        echo $num1 . ' ' . $num2 . PHP_EOL;
+    }
+}*/
