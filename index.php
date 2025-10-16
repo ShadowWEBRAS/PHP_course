@@ -1,27 +1,52 @@
 <?php
+$login = !empty($_GET['login']) ? $_GET['login'] : '';
+$password = !empty($_GET['password']) ? $_GET['password'] : '';
 
-// Задача 1
-$array1 = [1, 3, 2];
-sort($array1); // Сортируем массив от меньшего к большему
-$result1 = implode(':', $array1); // Преобразуем в строку с разделителем ":"
-echo $result1;
+if ($login === '') {
+    $message = 'Логин не передан!';
+} elseif ($login !== 'admin') {
+    $message = 'Пользователь не найден!';
+} elseif ($password !== 'Pa$$w0rd') {
+    $message = 'Пароль неверный!';
+} else {
+    $message = 'Логин и пароль верные!';
+}
 
-echo "<br>";
+echo $message;
 
-// Задача 2
-$array2 = [1, 2, 3, 4, 5];
-$result2 = array_slice($array2, 1, 3);
-print_r($result2);
+// Задание № 2
 
-// Задача 3
+/*$line1 = trim(fgets(STDIN));
+$line2 = trim(fgets(STDIN));
 
-/*$line = trim(fgets(STDIN));
-$nums = explode(' ', $line);
+if (strlen($line1) !== strlen($line2)) {
+    echo 'no';
+    return;
+}
 
-$numsPrinted = [];
-foreach ($nums as $num) {
-    if (!isset($numsPrinted[$num])) {
-        $numsPrinted[$num] = true;
-        echo $num . ' ';
+$lineSymbols1 = [];
+$lineSymbols2 = [];
+
+$lenght = strlen($line1);
+for ($i = 0; $i < $lenght; $i++) {
+    if (isset($lineSymbols1[$line1[$i]])) {
+        $lineSymbols1[$line1[$i]]++;
+    } else {
+        $lineSymbols1[$line1[$i]] = 1;
     }
-}*/
+
+    if (isset($lineSymbols2[$line2[$i]])) {
+        $lineSymbols2[$line2[$i]]++;
+    } else {
+        $lineSymbols2[$line2[$i]] = 1;
+    }
+}
+
+foreach ($lineSymbols1 as $symbol => $count) {
+    if (!isset($lineSymbols2[$symbol]) || $lineSymbols2[$symbol] !== $count) {
+        echo 'no';
+        return;
+    }
+}
+
+echo 'yes';*/
