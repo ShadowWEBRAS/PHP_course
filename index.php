@@ -1,11 +1,19 @@
 <?php
-$ar = [
-    'level1' => [
-        'level2' => [
-            'level3' => []
-        ]
-    ]
+
+$speed_cars = [
+    95,
+    140,
+    78
 ];
 
-$ar['level1']['level2']['level3'] = 'test info';
-var_dump($ar);
+$summ_speed = 0;
+$cars_count = 0;
+
+foreach ($speed_cars as $speed) {
+    $summ_speed += $speed;
+    $cars_count++;
+}
+
+$sred_speed = $summ_speed / $cars_count;
+
+echo 'Средняя скорость: ' . $sred_speed;
