@@ -1,75 +1,27 @@
 <?php
-// Функция № 1
-function If_be($array, $value) {
-    $exists = false;
 
-    foreach ($array as $element) {
-        if ($exists) {
-            break;
-        }
-
-        if ($element !== $value) {
-            continue;
-        }
-
-        $exists = true;
-    }
-
-    return $exists;
-}
-
-// Пример
-$testArray = [1, 2, 3, 4, 5];
-echo If_be($testArray, 6) ? 'true' : 'false'; // false
+// Задача 1
+$array1 = [1, 3, 2];
+sort($array1); // Сортируем массив от меньшего к большему
+$result1 = implode(':', $array1); // Преобразуем в строку с разделителем ":"
+echo $result1;
 
 echo "<br>";
 
-// Функция № 2
-function digit_in_array($array, $value) {
-    $count = 0;
+// Задача 2
+$array2 = [1, 2, 3, 4, 5];
+$result2 = array_slice($array2, 1, 3);
+print_r($result2);
 
-    foreach ($array as $element) {
-        if ($element !== $value) {
-            continue;
-        }
+// Задача 3
 
-        $count++;
-
-    }
-
-    return $count;
-}
-
-// Пример
-$testArray = [1, 2, 1, 3, 1, 4];
-echo digit_in_array($testArray, 1); // 3
-
-echo "<br>";
-
-/*Задача № 1
-$line = trim(fgets(STDIN));
+/*$line = trim(fgets(STDIN));
 $nums = explode(' ', $line);
-foreach($nums as $num) {
-    if ($num % 2 === 0) {
+
+$numsPrinted = [];
+foreach ($nums as $num) {
+    if (!isset($numsPrinted[$num])) {
+        $numsPrinted[$num] = true;
         echo $num . ' ';
     }
-}
-Задача № 2
-
-$n = (int)trim(fgets(STDIN));
-
-if ($n === 0) {
-    return;
-}
-
-if ($n === 1) {
-    echo 0;
-    return;
-}
-
-$fib = [0, 1];
-for($i=1; $i < $n-1; $i++) {
-    $fib[] = $fib[$i] + $fib[$i-1];
-}
-
-echo implode(' ', $fib);*/
+}*/
