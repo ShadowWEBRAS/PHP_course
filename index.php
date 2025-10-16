@@ -1,21 +1,10 @@
 <?php
-
-$array = [];
-
-$i = 346;
-while (357 > $i){
-    $array[] = $i;
-    $i++;
+// Задание № 1
+echo strtoupper(fgets(STDIN));
+// Задание № 2
+$line = trim(fgets(STDIN));
+$words = explode(' ', $line);
+while ($words !== []) {
+    echo array_pop($words);
+    echo ' ';
 }
-
-foreach ($array as $element) {
-    echo $element;
-    echo "<br>";
-}
-
-
-
-//while (true) {
-//    echo 1;
-//}
-// Этот код крашнет весь файл, но следуя дз я его добавил
