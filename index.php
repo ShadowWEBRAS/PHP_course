@@ -1,22 +1,7 @@
 <?php
-$login = !empty($_GET['login']) ? $_GET['login'] : '';
-$password = !empty($_GET['password']) ? $_GET['password'] : '';
 
-if ($login === '') {
-    $message = 'Логин не передан!';
-} elseif ($login !== 'admin') {
-    $message = 'Пользователь не найден!';
-} elseif ($password !== 'Pa$$w0rd') {
-    $message = 'Пароль неверный!';
-} else {
-    $message = 'Логин и пароль верные!';
-}
-
-echo $message;
-
-// Задание № 2
-
-/*$line1 = trim(fgets(STDIN));
+/*Задание № 1
+$line1 = trim(fgets(STDIN));
 $line2 = trim(fgets(STDIN));
 
 if (strlen($line1) !== strlen($line2)) {
@@ -49,4 +34,23 @@ foreach ($lineSymbols1 as $symbol => $count) {
     }
 }
 
-echo 'yes';*/
+echo 'yes';
+
+Задание № 2
+
+$line = trim(fgets(STDIN));
+$nums = explode(' ', $line);
+
+$max = $nums[0] * $nums[1];
+foreach($nums as $i => $num1) {
+    foreach($nums as $j => $num2) {
+        if ($i === $j) {
+            continue;
+        }
+        $product = $num1 * $num2;
+        if ($product > $max) {
+            $max = $product;
+        }
+    }
+}
+echo $max;*/
