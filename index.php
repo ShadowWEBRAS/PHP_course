@@ -1,19 +1,21 @@
 <?php
 
-$speed_cars = [
-    95,
-    140,
-    78
-];
+$array = [];
 
-$summ_speed = 0;
-$cars_count = 0;
-
-foreach ($speed_cars as $speed) {
-    $summ_speed += $speed;
-    $cars_count++;
+$i = 346;
+while (357 > $i){
+    $array[] = $i;
+    $i++;
 }
 
-$sred_speed = $summ_speed / $cars_count;
+foreach ($array as $element) {
+    echo $element;
+    echo "<br>";
+}
 
-echo 'Средняя скорость: ' . $sred_speed;
+
+
+//while (true) {
+//    echo 1;
+//}
+// Этот код крашнет весь файл, но следуя дз я его добавил
